@@ -42,7 +42,9 @@ For output images, it is necessary to specify the width and height. Additionally
 
 `python generate_gt_for_training.py machine-based-reading-order -dx "dir of GT xml files" -domi "dir where output images will be written" -docl "dir where the labels will be written" -ih "height" -iw "width" -min "min area ratio"`
 
+### pagexml2label
 
+pagexml2label is specialized for all pixel-wise segmentation tasks, such as layout, textline, or page detection.
 
 
 
