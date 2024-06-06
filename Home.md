@@ -45,6 +45,29 @@ For output images, it is necessary to specify the width and height. Additionally
 ### pagexml2label
 
 pagexml2label is specialized for all pixel-wise segmentation tasks, such as layout, textline, or page detection.
+To train a pixel-wise segmentation model, we require images along with their corresponding labels. Our training script expects a PNG image where each pixel corresponds to a label, represented by an integer. The background is always labeled as zero, while other elements are assigned different integers. For instance, if we have ground truth data with four elements including the background, the classes would be labeled as 0, 1, 2, and 3 respectively.
+
+In binary segmentation scenarios such as textline or page extraction, the background is encoded as 0, and the desired element is automatically encoded as 1 in the PNG label.
+
+To specify the desired use case and the elements to be extracted in the PNG labels, a custom JSON file can be passed. For example, in the case of 'textline' detection, the JSON file would resemble this:
+
+{
+"use_case": "textline"
+}
+
+In the case of layout segmentation a possible custom config json file can be like this:
+
+{
+"use_case": "layout",
+"textregions":{"rest_as_paragraph":1 , "drop-capital": 1, "header":2, "heading":2, "marginalia":3},
+"imageregion":4,
+"separatorregion":5,
+"graphicregions" :{"rest_as_decoration":6}
+}
+
+
+
+
 
 
 
