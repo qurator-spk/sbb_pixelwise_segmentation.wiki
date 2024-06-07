@@ -149,7 +149,7 @@ The "dir_train" should be like this:
 └── train             # train directory
    ├── apple          # directory of images for apple class
    └── orange         # directory of images for orange class
-``` 
+```
 
 And the "dir_eval" the same structure as train directory:
 
@@ -169,7 +169,46 @@ The classification model can be trained using the following command line:
 As evident in the example JSON file above, for classification, we utilize a "f1_threshold_classification" parameter. This parameter is employed to gather all models with an evaluation f1 score surpassing this threshold. Subsequently, an ensemble of these model weights is executed, and a model is saved in the output directory as "model_ens_avg". Additionally, the weight of the best model based on the evaluation f1 score is saved as "model_best".
 
 ### reading order
-...
+An example config json file for machine based reading order should be like this:
+
+```yaml
+{
+    "backbone_type" : "nontransformer",
+    "task": "reading_order",
+    "n_classes" : 1,
+    "n_epochs" : 5,
+    "input_height" : 672,
+    "input_width" : 448,
+    "weight_decay" : 1e-6,
+    "n_batch" : 4,
+    "learning_rate": 1e-4,
+    "pretraining" : true,
+    "dir_train": "./train",
+    "dir_eval": "./eval",
+    "dir_output": "./output"
+}
+```
+
+The "dir_train" should be like this:
+
+```
+.
+└── train             # train directory
+   ├── images          # directory of images
+   └── labels         # directory of labels
+```
+
+And the "dir_eval" the same structure as train directory:
+
+```
+.
+└── eval             # evaluation directory
+   ├── images          # directory of images
+   └── labels         # directory of labels
+```
+
+The classification model can be trained like the classification case command line.
+
 
 ## Inference with the trained model
 ### classification
