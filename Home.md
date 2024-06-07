@@ -29,9 +29,11 @@ Generating a training dataset for image enhancement is quite straightforward. Al
 
 The scales JSON file is a dictionary with a key named 'scales' and values representing scales smaller than 1. Images are downscaled based on these scales and then upscaled again to their original size. This process causes the images to lose resolution at different scales. The degraded images are used as input images, and the original high-resolution images serve as labels. The enhancement model can be trained with this generated dataset. The scales JSON file looks like this:
 
+```yaml
 {
     "scales": [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]
 }
+```
 
 ### machine-based-reading-order
 
@@ -51,23 +53,126 @@ In binary segmentation scenarios such as textline or page extraction, the backgr
 
 To specify the desired use case and the elements to be extracted in the PNG labels, a custom JSON file can be passed. For example, in the case of 'textline' detection, the JSON file would resemble this:
 
+```yaml
 {
 "use_case": "textline"
 }
+```
 
 In the case of layout segmentation a possible custom config json file can be like this:
 
+```yaml
 {
 "use_case": "layout",
 "textregions":{"rest_as_paragraph":1 , "drop-capital": 1, "header":2, "heading":2, "marginalia":3},
 "imageregion":4,
 "separatorregion":5,
-"graphicregions" :{"rest_as_decoration":6}
+"graphicregions" :{"rest_as_decoration":6 ,"stamp":7}
 }
+```
 
+For the layout use case, it is beneficial to first understand the structure of the page XML file and its elements. In a given image, the annotations of elements are recorded in a page XML file, including their contours and classes. For an image document, the known regions are 'textregion', 'separatorregion', 'imageregion', 'graphicregion', 'noiseregion', and 'tableregion'.
 
+Text regions and graphic regions also have their own specific types. The known types for us for text regions are 'paragraph', 'header', 'heading', 'marginalia', 'drop-capital', 'footnote', 'footnote-continued', 'signature-mark', 'page-number', and 'catch-word'. The known types for graphic regions are 'handwritten-annotation', 'decoration', 'stamp', and 'signature'.
+Since we don't know all types of text and graphic regions, unknown cases can arise. To handle these, we have defined two additional types: "rest_as_paragraph" and "rest_as_decoration" to ensure that no unknown types are missed. This way, users can extract all known types from the labels and be confident that no unknown types are overlooked.
 
+In the custom JSON file shown above, "header" and "heading" are extracted as the same class, while "marginalia" is shown as a different class. All other text region types, including "drop-capital," are grouped into the same class. For the graphic region, "stamp" has its own class, while all other types are classified together. "Image region" and "separator region" are also present in the label. However, other regions like "noise region" and "table region" will not be included in the label PNG file, even if they have information in the page XML files, as we chose not to include them.
 
+`python generate_gt_for_training.py pagexml2label -dx "dir of GT xml files" -do "dir where output label png files will be written" -cfg "custom config json file" -to "output type which has 2d and 3d. 2d is used for training and 3d is just to visualise the labels" "`
 
+We have also defined an artificial class that can be added to the boundary of text region types or text lines. This key is called "artificial_class_on_boundary." If users want to apply this to certain text regions in the layout use case, the example JSON config file should look like this:
 
+```yaml
+{
+    "use_case": "layout",
+    "textregions": {
+        "paragraph": 1,
+        "drop-capital": 1,
+        "header": 2,
+        "heading": 2,
+        "marginalia": 3
+    },
+    "imageregion": 4,
+    "separatorregion": 5,
+    "graphicregions": {
+        "rest_as_decoration": 6
+    },
+    "artificial_class_on_boundary": ["paragraph", "header", "heading", "marginalia"],
+    "artificial_class_label": 7
+}
+```
 
+This implies that the artificial class label, denoted by 7, will be present on PNG files and will only be added to the elements labeled as "paragraph," "header," "heading," and "marginalia."
+
+For "textline," "word," and "glyph," the artificial class on the boundaries will be activated only if the "artificial_class_label" key is specified in the config file. Its value should be set as 2 since these elements represent binary cases. For example, if the background and textline are denoted as 0 and 1 respectively, then the artificial class should be assigned the value 2. The example JSON config file should look like this for "textline" use case:
+
+```yaml
+{
+    "use_case": "textline",
+    "artificial_class_label": 2
+}
+```
+
+If the coordinates of "PrintSpace" or "Border" are present in the page XML ground truth files, and the user wishes to crop only the print space area, this can be achieved by activating the "-ps" argument. However, it should be noted that in this scenario, since cropping will be applied to the label files, the directory of the original images must be provided to ensure that they are cropped in sync with the labels. This ensures that the correct images and labels required for training are obtained. The command should resemble the following:
+
+`python generate_gt_for_training.py pagexml2label -dx "dir of GT xml files" -do "dir where output label png files will be written" -cfg "custom config json file" -to "output type which has 2d and 3d. 2d is used for training and 3d is just to visualise the labels" -ps -di "dir where the org images are located" -doi "dir where the cropped output images will be written" `
+
+## Train a model
+### classification
+
+For the classification use case, we haven't provided a ground truth generator, as it's unnecessary. For classification, all we require is a training directory with subdirectories, each containing images of its respective classes. We need separate directories for training and evaluation, and the class names (subdirectories) must be consistent across both directories. Additionally, the class names should be specified in the config JSON file, as shown in the following example. If, for instance, we aim to classify "apple" and "orange," with a total of 2 classes, the "classification_classes_name" key in the config file should appear as follows:
+
+```yaml
+{
+    "backbone_type" : "nontransformer",
+    "task": "classification",
+    "n_classes" : 2,
+    "n_epochs" : 10,
+    "input_height" : 448,
+    "input_width" : 448,
+    "weight_decay" : 1e-6,
+    "n_batch" : 4,
+    "learning_rate": 1e-4,
+    "f1_threshold_classification": 0.8,
+    "pretraining" : true,
+    "classification_classes_name" : {"0":"apple",  "1":"orange"},
+    "dir_train": "./train",
+    "dir_eval": "./eval",
+    "dir_output": "./output"
+}
+```
+
+The "dir_train" should be like this:
+``` 
+.
+└── train             # train directory
+   ├── apple          # directory of images for apple class
+   └── orange         # directory of images for orange class
+
+``` 
+
+And the "dir_eval" the same structure as train directory:
+``` 
+.
+└── eval              # evaluation directory
+   ├── apple          # directory of images for apple class
+   └── orange         # directory of images for orange class
+
+``` 
+The classification model can be trained using the following command line:
+
+`
+python train.py with config_classification.json
+`
+
+As evident in the example JSON file above, for classification, we utilize a "f1_threshold_classification" parameter. This parameter is employed to gather all models with an evaluation f1 score surpassing this threshold. Subsequently, an ensemble of these model weights is executed, and a model is saved in the output directory as "model_ens_avg". Additionally, the weight of the best model based on the evaluation f1 score is saved as "model_best".
+
+## Inference with the trained model
+### classification
+For conducting inference with a trained model, you simply need to execute the following command line, specifying the directory of the model and the image on which to perform inference:
+
+`
+python inference.py -m 'model dir' -i 'image'
+`
+
+This will straightforwardly return the class of the image.
