@@ -149,23 +149,22 @@ The "dir_train" should be like this:
 └── train             # train directory
    ├── apple          # directory of images for apple class
    └── orange         # directory of images for orange class
-
 ``` 
 
 And the "dir_eval" the same structure as train directory:
+
 ``` 
 .
 └── eval              # evaluation directory
    ├── apple          # directory of images for apple class
    └── orange         # directory of images for orange class
 
-``` 
+```
+
 The classification model can be trained using the following command line:
 
-`
-python train.py with config_classification.json
+`python train.py with config_classification.json`
 
-`
 
 As evident in the example JSON file above, for classification, we utilize a "f1_threshold_classification" parameter. This parameter is employed to gather all models with an evaluation f1 score surpassing this threshold. Subsequently, an ensemble of these model weights is executed, and a model is saved in the output directory as "model_ens_avg". Additionally, the weight of the best model based on the evaluation f1 score is saved as "model_best".
 
@@ -177,9 +176,7 @@ As evident in the example JSON file above, for classification, we utilize a "f1_
 
 For conducting inference with a trained model, you simply need to execute the following command line, specifying the directory of the model and the image on which to perform inference:
 
-`
-python inference.py -m "model dir" -i "image"
 
-`
+`python inference.py -m "model dir" -i "image" `
 
 This will straightforwardly return the class of the image.
