@@ -219,3 +219,12 @@ For conducting inference with a trained model, you simply need to execute the fo
 `python inference.py -m "model dir" -i "image" `
 
 This will straightforwardly return the class of the image.
+
+### machine based reading order
+
+
+To infer the reading order using an reading order model, we need a page XML file containing layout information but without the reading order. We simply need to provide the model directory, the XML file, and the output directory. The new XML file with the added reading order will be written to the output directory with the same name. We need to run:
+
+`python inference.py -m "model dir" -xml "page xml file" -o "output dir to write new xml with reading order" `
+
+
