@@ -209,6 +209,72 @@ And the "dir_eval" the same structure as train directory:
 
 The classification model can be trained like the classification case command line.
 
+### Binarization
+
+An example config json file for binarization segmentation can be like this:
+
+```yaml
+{
+    "backbone_type" : "transformer",
+    "task": "segmentation",
+    "n_classes" : 2,
+    "n_epochs" : 4,
+    "input_height" : 448,
+    "input_width" : 224,
+    "weight_decay" : 1e-6,
+    "n_batch" : 1,
+    "learning_rate": 1e-4,
+    "patches" : true,
+    "pretraining" : true,
+    "augmentation" : true,
+    "flip_aug" : false,
+    "blur_aug" : false,
+    "scaling" : true,
+    "binarization" : false,
+    "scaling_bluring" : false,
+    "scaling_binarization" : false,
+    "scaling_flip" : false,
+    "rotation": false,
+    "rotation_not_90": false,
+    "transformer_num_patches_xy": [7, 14],
+    "transformer_patchsize": 1,
+    "blur_k" : ["blur","guass","median"],
+    "scales" : [0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.4],
+    "brightness" : [1.3, 1.5, 1.7, 2],
+    "degrade_scales" : [0.2, 0.4],
+    "flip_index" : [0, 1, -1],
+    "thetha" : [10, -10],
+    "continue_training": false,
+    "index_start" : 0,
+    "dir_of_start_model" : " ", 
+    "weighted_loss": false,
+    "is_loss_soft_dice": false,
+    "data_is_provided": false,
+    "dir_train": "./train",
+    "dir_eval": "./eval",
+    "dir_output": "./output"
+}
+```
+
+The "dir_train" should be like this:
+
+```
+.
+└── train             # train directory
+   ├── images          # directory of images
+   └── labels         # directory of labels
+```
+
+And the "dir_eval" the same structure as train directory:
+
+```
+.
+└── eval             # evaluation directory
+   ├── images          # directory of images
+   └── labels         # directory of labels
+```
+
+The binarization model can be trained like the classification case command line.
 
 ## Inference with the trained model
 ### classification
