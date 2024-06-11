@@ -284,8 +284,8 @@ The binarization model can be trained like the classification case command line.
 
 The following parameter configuration can be applied to all segmentation use cases and enhancements. The augmentation, its sub-parameters, and continued training are defined only for segmentation use cases and enhancements, not for classification and machine-based reading order, as you can see in their example config files.
 
-* backbone_type: For segmentation tasks (such as text line, binarization, and layout detection) and enhancement, we offer two backbone options: a ``nontransformer`` and a ``transformer`` backbone. For the ``transformer`` backbone, we first apply a CNN followed by a transformer. In contrast, the ``nontransformer`` backbone utilizes only a CNN ResNet-50.
-* task : The task parameter can have values such as ``segmentation``, ``enhancement``, ``classification``, and ``reading_order``.
+* backbone_type: For segmentation tasks (such as text line, binarization, and layout detection) and enhancement, we offer two backbone options: a "nontransformer" and a "transformer" backbone. For the "transformer" backbone, we first apply a CNN followed by a transformer. In contrast, the "nontransformer" backbone utilizes only a CNN ResNet-50.
+* task : The task parameter can have values such as "segmentation", "enhancement", "classification", and "reading_order".
 * patches: If you want to break input images into smaller patches (input size of the model) you need to set this parameter to ``true``. In the case that the model should see the image once, like page extraction, patches should be set to ``false``.
 * n_batch: Number of batches at each iteration.
 * n_classes: Number of classes. In the case of binary classification this should be 2. In the case of reading_order it should set to 1. And for the case of layout detection just the unique number of classes should be given.
@@ -294,12 +294,12 @@ The following parameter configuration can be applied to all segmentation use cas
 * input_width: This indicates the width of model's input.
 * weight_decay: Weight decay of l2 regularization of model layers.
 * augmentation: If you want to apply any kind of augmentation this parameter should first set to ``true``.
-* flip_aug: If ``true``, different types of filp will be applied on image. Type of flips is given with ``flip_index`` parameter.
-* blur_aug: If ``true``, different types of blurring will be applied on image. Type of blurrings is given with ``blur_k`` parameter.
-* scaling: If ``true``, scaling will be applied on image. Scale of scaling is given with ``scales`` parameter.
-* degrading: If ``true``, degrading will be applied to the image. The amount of degrading is defined with ``degrade_scales`` parameter.
-* brightening: If ``true``, brightening will be applied to the image. The amount of brightening is defined with ``brightness`` parameter.
-* rotation_not_90: If ``true``, rotation (not 90 degree) will be applied on image. Rotation angles are given with ``thetha`` parameter.
+* flip_aug: If ``true``, different types of filp will be applied on image. Type of flips is given with "flip_index" parameter.
+* blur_aug: If ``true``, different types of blurring will be applied on image. Type of blurrings is given with "blur_k" parameter.
+* scaling: If ``true``, scaling will be applied on image. Scale of scaling is given with "scales" parameter.
+* degrading: If ``true``, degrading will be applied to the image. The amount of degrading is defined with "degrade_scales" parameter.
+* brightening: If ``true``, brightening will be applied to the image. The amount of brightening is defined with "brightness" parameter.
+* rotation_not_90: If ``true``, rotation (not 90 degree) will be applied on image. Rotation angles are given with "thetha" parameter.
 * rotation: If ``true``, 90 degree rotation will be applied on image.
 * binarization: If ``true``,Otsu thresholding will be applied to augment the input data with binarized images.
 * scaling_bluring: If ``true``, combination of scaling and blurring will be applied on image.
@@ -312,10 +312,13 @@ The following parameter configuration can be applied to all segmentation use cas
 * thetha: Rotation angles.
 * degrade_scales: The amount of degradings.
 * continue_training: If ``true``, it means that you have already trained a model and you would like to continue the training. So it is needed to provide the dir of trained model with "dir_of_start_model" and index for naming the models. For example if you have already trained for 3 epochs then your last index is 2 and if you want to continue from model_1.h5, you can set ``index_start`` to 3 to start naming model with index 3. 
-* weighted_loss: If ``true``, this means that you want to apply weighted categorical_crossentropy as loss fucntion. Be carefull if you set to ``true``the parameter ``is_loss_soft_dice`` should be ``false``
-* data_is_provided: If you have already provided the input data you can set this to ``true``. Be sure that the train and eval data are in ``dir_output``. Since when once we provide training data we resize and augment them and then we write them in sub-directories train and eval in ``dir_output``. 
-* dir_train: This is the directory of ``images`` and ``labels`` (dir_train should include two subdirectories with names of images and labels ) for raw images and labels. Namely they are not prepared (not resized and not augmented) yet for training the model. When we run this tool these raw data will be transformed to suitable size needed for the model and they will be written in ``dir_output`` in train and eval directories. Each of train and eval include "images" and "labels" sub-directories.
-
+* weighted_loss: If ``true``, this means that you want to apply weighted categorical_crossentropy as loss fucntion. Be carefull if you set to ``true``the parameter "is_loss_soft_dice" should be ``false``
+* data_is_provided: If you have already provided the input data you can set this to ``true``. Be sure that the train and eval data are in "dir_output". Since when once we provide training data we resize and augment them and then we write them in sub-directories train and eval in "dir_output". 
+* dir_train: This is the directory of "images" and "labels" (dir_train should include two subdirectories with names of images and labels ) for raw images and labels. Namely they are not prepared (not resized and not augmented) yet for training the model. When we run this tool these raw data will be transformed to suitable size needed for the model and they will be written in "dir_output" in train and eval directories. Each of train and eval include "images" and "labels" sub-directories.
+* index_start: Starting index for saved models in the case that "continue_training"  is ``true``.
+* dir_of_start_model: Directory containing pretrained model to continue training the model in the case that "continue_training"  is ``true``.
+* transformer_num_patches_xy: Number of patches for vision transformer. They are actually the input height and width divided by 32.
+* transformer_patchsize: Patch size of vision transformer patches. Currently, this value can only be set to 1.
 
 ## Inference with the trained model
 ### classification
