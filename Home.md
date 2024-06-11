@@ -531,6 +531,16 @@ To infer the reading order using an reading order model, we need a page XML file
 
 
 ### Segmentation (Textline, Binarization, Page extraction and layout) and enhancement
-#### Binarization
+
+For conducting inference with a trained model for segmentation and enhancement you need to run the following command line:
+
+
+`python inference.py -m "model dir" -i "image" -p -s "output image" `
+
+
+Note that in the case of page extraction the -p flag is not needed.
+
+For segmentation or binarization tasks, if a ground truth (GT) label is available, the IOU evaluation metric can be calculated for the output. To do this, you need to provide the GT label using the argument -gt.
+
 
 
