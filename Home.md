@@ -278,12 +278,12 @@ After configuring the JSON file for segmentation or enhancement, training can be
 
 #### Binarization
 
-An example config json file for binarization segmentation can be like this:
+An example config json file for binarization can be like this:
 
 ```yaml
 {
     "backbone_type" : "transformer",
-    "task": "segmentation",
+    "task": "binarization",
     "n_classes" : 2,
     "n_epochs" : 4,
     "input_height" : 448,
@@ -461,9 +461,57 @@ It's important to mention that the value of n_classes for enhancement should be 
     "dir_output": "./output"
 }
 ```
+
 For page segmentation (or print space or border segmentation), the model needs to view the input image in its entirety, hence the patches parameter should be set to false.
 
+#### layout segmentation
 
+An example config json file for layout segmentation with 5 classes (including background) can be like this:
+
+```yaml
+{
+    "backbone_type" : "transformer",
+    "task": "segmentation",
+    "n_classes" : 5,
+    "n_epochs" : 4,
+    "input_height" : 448,
+    "input_width" : 224,
+    "weight_decay" : 1e-6,
+    "n_batch" : 1,
+    "learning_rate": 1e-4,
+    "patches" : true,
+    "pretraining" : true,
+    "augmentation" : true,
+    "flip_aug" : false,
+    "blur_aug" : false,
+    "scaling" : true,
+    "degrading": False,
+    "brightening": False,
+    "binarization" : false,
+    "scaling_bluring" : false,
+    "scaling_binarization" : false,
+    "scaling_flip" : false,
+    "rotation": false,
+    "rotation_not_90": false,
+    "transformer_num_patches_xy": [7, 14],
+    "transformer_patchsize": 1,
+    "blur_k" : ["blur","guass","median"],
+    "scales" : [0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.4],
+    "brightness" : [1.3, 1.5, 1.7, 2],
+    "degrade_scales" : [0.2, 0.4],
+    "flip_index" : [0, 1, -1],
+    "thetha" : [10, -10],
+    "continue_training": false,
+    "index_start" : 0,
+    "dir_of_start_model" : " ", 
+    "weighted_loss": false,
+    "is_loss_soft_dice": false,
+    "data_is_provided": false,
+    "dir_train": "./train",
+    "dir_eval": "./eval",
+    "dir_output": "./output"
+}
+```
 ## Inference with the trained model
 ### classification
 
@@ -480,5 +528,9 @@ This will straightforwardly return the class of the image.
 To infer the reading order using an reading order model, we need a page XML file containing layout information but without the reading order. We simply need to provide the model directory, the XML file, and the output directory. The new XML file with the added reading order will be written to the output directory with the same name. We need to run:
 
 `python inference.py -m "model dir" -xml "page xml file" -o "output dir to write new xml with reading order" `
+
+
+### Segmentation (Textline, Binarization, Page extraction and layout) and enhancement
+#### Binarization
 
 
