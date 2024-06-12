@@ -249,8 +249,10 @@ The following parameter configuration can be applied to all segmentation use cas
 * dir_train: This is the directory of "images" and "labels" (dir_train should include two subdirectories with names of images and labels ) for raw images and labels. Namely they are not prepared (not resized and not augmented) yet for training the model. When we run this tool these raw data will be transformed to suitable size needed for the model and they will be written in "dir_output" in train and eval directories. Each of train and eval include "images" and "labels" sub-directories.
 * index_start: Starting index for saved models in the case that "continue_training"  is ``true``.
 * dir_of_start_model: Directory containing pretrained model to continue training the model in the case that "continue_training"  is ``true``.
-* transformer_num_patches_xy: Number of patches for vision transformer. They are actually the input height and width divided by 32.
-* transformer_patchsize: Patch size of vision transformer patches. Currently, this value can only be set to 1.
+* transformer_num_patches_xy: Number of patches for vision transformer in x and y direction respectively.
+* transformer_patchsize_x: Patch size of vision transformer patches in x direction.
+* transformer_patchsize_y: Patch size of vision transformer patches in y direction.
+* transformer_projection_dim: Transformer projection dimension. Default value is 64.
 
 In the case of segmentation and enhancement the train and evaluation directory should be as following.
 
@@ -286,8 +288,8 @@ An example config json file for binarization can be like this:
     "task": "binarization",
     "n_classes" : 2,
     "n_epochs" : 4,
-    "input_height" : 448,
-    "input_width" : 224,
+    "input_height" : 224,
+    "input_width" : 672,
     "weight_decay" : 1e-6,
     "n_batch" : 1,
     "learning_rate": 1e-4,
@@ -297,16 +299,18 @@ An example config json file for binarization can be like this:
     "flip_aug" : false,
     "blur_aug" : false,
     "scaling" : true,
-    "degrading": False,
-    "brightening": False,
+    "degrading": false,
+    "brightening": false,
     "binarization" : false,
     "scaling_bluring" : false,
     "scaling_binarization" : false,
     "scaling_flip" : false,
     "rotation": false,
     "rotation_not_90": false,
-    "transformer_num_patches_xy": [7, 14],
-    "transformer_patchsize": 1,
+    "transformer_num_patches_xy": [7, 7],
+    "transformer_patchsize_x": 3,
+    "transformer_patchsize_y": 1,
+    "transformer_projection_dim": 192,
     "blur_k" : ["blur","guass","median"],
     "scales" : [0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.4],
     "brightness" : [1.3, 1.5, 1.7, 2],
@@ -344,8 +348,8 @@ An example config json file for binarization can be like this:
     "flip_aug" : false,
     "blur_aug" : false,
     "scaling" : true,
-    "degrading": False,
-    "brightening": False,
+    "degrading": false,
+    "brightening": false,
     "binarization" : false,
     "scaling_bluring" : false,
     "scaling_binarization" : false,
@@ -389,8 +393,8 @@ An example config json file for binarization can be like this:
     "flip_aug" : false,
     "blur_aug" : false,
     "scaling" : true,
-    "degrading": False,
-    "brightening": False,
+    "degrading": false,
+    "brightening": false,
     "binarization" : false,
     "scaling_bluring" : false,
     "scaling_binarization" : false,
@@ -436,8 +440,8 @@ It's important to mention that the value of n_classes for enhancement should be 
     "flip_aug" : false,
     "blur_aug" : false,
     "scaling" : true,
-    "degrading": False,
-    "brightening": False,
+    "degrading": false,
+    "brightening": false,
     "binarization" : false,
     "scaling_bluring" : false,
     "scaling_binarization" : false,
@@ -485,8 +489,8 @@ An example config json file for layout segmentation with 5 classes (including ba
     "flip_aug" : false,
     "blur_aug" : false,
     "scaling" : true,
-    "degrading": False,
-    "brightening": False,
+    "degrading": false,
+    "brightening": false,
     "binarization" : false,
     "scaling_bluring" : false,
     "scaling_binarization" : false,
@@ -494,7 +498,9 @@ An example config json file for layout segmentation with 5 classes (including ba
     "rotation": false,
     "rotation_not_90": false,
     "transformer_num_patches_xy": [7, 14],
-    "transformer_patchsize": 1,
+    "transformer_patchsize_x": 1,
+    "transformer_patchsize_y": 1,
+    "transformer_projection_dim": 64,
     "blur_k" : ["blur","guass","median"],
     "scales" : [0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.4],
     "brightness" : [1.3, 1.5, 1.7, 2],
