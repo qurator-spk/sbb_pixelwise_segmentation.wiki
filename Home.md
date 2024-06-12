@@ -253,6 +253,10 @@ The following parameter configuration can be applied to all segmentation use cas
 * transformer_patchsize_x: Patch size of vision transformer patches in x direction.
 * transformer_patchsize_y: Patch size of vision transformer patches in y direction.
 * transformer_projection_dim: Transformer projection dimension. Default value is 64.
+* transformer_mlp_head_units: Transformer Multilayer Perceptron (MLP) head units. Default value is [128, 64].
+* transformer_layers: transformer layers. Default value is 8.
+* transformer_num_heads: Transformer number of heads. Default value is 4.
+* transformer_cnn_first: We have two types of vision transformers. In one type, a CNN is applied first, followed by a transformer. In the other type, this order is reversed. If transformer_cnn_first is true, it means the CNN will be applied before the transformer. Default value is true.
 
 In the case of segmentation and enhancement the train and evaluation directory should be as following.
 
@@ -311,6 +315,10 @@ An example config json file for binarization can be like this:
     "transformer_patchsize_x": 3,
     "transformer_patchsize_y": 1,
     "transformer_projection_dim": 192,
+    "transformer_mlp_head_units": [128, 64],
+    "transformer_layers": 8,
+    "transformer_num_heads": 4,
+    "transformer_cnn_first": true,
     "blur_k" : ["blur","guass","median"],
     "scales" : [0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.4],
     "brightness" : [1.3, 1.5, 1.7, 2],
@@ -501,6 +509,10 @@ An example config json file for layout segmentation with 5 classes (including ba
     "transformer_patchsize_x": 1,
     "transformer_patchsize_y": 1,
     "transformer_projection_dim": 64,
+    "transformer_mlp_head_units": [128, 64],
+    "transformer_layers": 8,
+    "transformer_num_heads": 4,
+    "transformer_cnn_first": true,
     "blur_k" : ["blur","guass","median"],
     "scales" : [0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.4],
     "brightness" : [1.3, 1.5, 1.7, 2],
