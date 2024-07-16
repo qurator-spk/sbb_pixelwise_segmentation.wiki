@@ -71,6 +71,18 @@ In the case of layout segmentation a possible custom config json file can be lik
 }
 ```
 
+A possible custom config json file  for layout segmentation where the "printspace" is wished to be a class:
+
+```yaml
+{
+"use_case": "layout",
+"textregions":{"rest_as_paragraph":1 , "drop-capital": 1, "header":2, "heading":2, "marginalia":3},
+"imageregion":4,
+"separatorregion":5,
+"graphicregions" :{"rest_as_decoration":6 ,"stamp":7}
+"printspace_as_class_in_layout" : 8
+}
+```
 For the layout use case, it is beneficial to first understand the structure of the page XML file and its elements. In a given image, the annotations of elements are recorded in a page XML file, including their contours and classes. For an image document, the known regions are 'textregion', 'separatorregion', 'imageregion', 'graphicregion', 'noiseregion', and 'tableregion'.
 
 Text regions and graphic regions also have their own specific types. The known types for us for text regions are 'paragraph', 'header', 'heading', 'marginalia', 'drop-capital', 'footnote', 'footnote-continued', 'signature-mark', 'page-number', and 'catch-word'. The known types for graphic regions are 'handwritten-annotation', 'decoration', 'stamp', and 'signature'.
